@@ -26,6 +26,12 @@ while still_calculating:
         print("Invalid operator. Please choose from the following:")
         operator=input("+\n-\n*\n/\nPick an operator: ")
     other_num=float(input("What's the next number?: "))
+    
+    if operator == "/" and other_num == 0:
+        print("Undefined. You cannot divide by zero.")
+        first_num=float(input("What's the first number?: "))
+        continue
+
     operation=operators[operator]
     result=round(operation(first_num, other_num),2)
     print(f"The result of {first_num} {operator} {other_num} is {result}")
