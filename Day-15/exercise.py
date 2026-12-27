@@ -79,20 +79,26 @@ def excess_or_insufficient(amount_paid, cost_price):
 profit_made =0
 still_ordering= True
 while still_ordering:
-    take_order=input("What would you like? (espresso/latte/cappuccino): ").lower()
-    if take_order == "report":
-        print(f"Water: {resources['water']}ml")
-        print(f"Milk: {resources['milk']}ml")
-        print(f"Coffee: {resources['coffee']}g")
-        print(f"Money: ${profit_made}")
+    #use of try and except to catch invalid input and prevent errors
+    try:
+        take_order=input("What would you like? (espresso/latte/cappuccino): ").lower()
 
-    elif take_order== "off":
-        still_ordering= False
-        print("Turning off the machine")``
-    else:
-        drink= MENU[take_order]
-        if still_has_resources(drink["ingredients"]) == True:
-            amount_paid= check_payment()
-            if excess_or_insufficient(amount_paid, drink["cost"] ):
-                order_drink(drink["ingredients"], take_order)
 
+        if take_order == "report":
+            print(f"Water: {resources['water']}ml")
+            print(f"Milk: {resources['milk']}ml")
+            print(f"Coffee: {resources['coffee']}g")
+            print(f"Money: ${profit_made}")
+
+        elif take_order== "off":
+            still_ordering= False
+            print("Turning off the machine")
+        else:
+            drink= MENU[take_order]
+            if still_has_resources(drink["ingredients"]) == True:
+                amount_paid= check_payment()
+                if excess_or_insufficient(amount_paid, drink["cost"] ):
+                    order_drink(drink["ingredients"], take_order)
+    except KeyError:
+        print("Invalid Input selected, press off to shutdowm or pick a valid drink")
+        
